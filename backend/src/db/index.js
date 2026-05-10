@@ -1,7 +1,23 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
+const fs = require('fs');
 
-const dbPath = path.join(__dirname, '../../traveloop.db');
+const isVercel = process.env.VERCEL || process.env.NODE_ENV === 'production';
+let dbPath = path.join(__dirname, '../../traveloop.db');
+
+if (isVercel) {
+  const tmpPath = path.join('/tmp', 'traveloop.db');
+  if (!fs.existsSync(tmpPath)) {
+    try {
+      fs.copyFileSync(dbPath, tmpPath);
+      console.log('📦 Database copied to /tmp');
+    } catch (err) {
+      console.error('❌ Failed to copy database to /tmp:', err);
+    }
+  }
+  dbPath = tmpPath;
+}
+
 const db = new sqlite3.Database(dbPath);
 
 console.log('✅ SQLite connected at:', dbPath);
