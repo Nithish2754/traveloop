@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PlusCircle, MapPin, TrendingUp, DollarSign, Star } from 'lucide-react';
+import { PlusCircle, MapPin, TrendingUp, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { getTrips, getPopularCities, getBudget } from '../api';
+import { getTrips, getPopularCities } from '../api';
 import { TripCardSkeleton, CityCardSkeleton, StatCardSkeleton } from '../components/Skeletons';
 import AppLayout from '../components/AppLayout';
-import { format, isAfter, isBefore, parseISO } from 'date-fns';
+import { format, isAfter, parseISO } from 'date-fns';
 
 function CostBadge({ index }) {
   const labels = { 1: '$', 2: '$$', 3: '$$$', 4: '$$$$', 5: '$$$$$' };

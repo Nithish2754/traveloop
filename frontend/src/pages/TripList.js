@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { PlusCircle, MapPin, Pencil, Trash2, Eye, Calendar } from 'lucide-react';
+import { PlusCircle, MapPin, Trash2, Eye, Calendar } from 'lucide-react';
 import { getTrips, deleteTrip } from '../api';
 import AppLayout from '../components/AppLayout';
 import { TripCardSkeleton } from '../components/Skeletons';
