@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream font-body text-charcoal antialiased;
+  }
+  h1,h2,h3,h4 { @apply font-display; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-terracotta-500 hover:bg-terracotta-600 text-white font-body font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-white border border-terracotta-200 text-terracotta-600 font-body font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200 hover:bg-terracotta-50
+           active:scale-95 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply text-forest-600 font-semibold px-4 py-2 rounded-xl hover:bg-forest-50
+           transition-all duration-200 active:scale-95;
+  }
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300;
+  }
+  .card-glass {
+    @apply backdrop-blur-md bg-white/80 border border-white/60 rounded-2xl shadow-card;
+  }
+
+  .input-field {
+    @apply w-full border border-sand-200 rounded-xl px-4 py-3 text-charcoal bg-white
+           placeholder:text-sand-400 focus:outline-none focus:ring-2 focus:ring-terracotta-300
+           focus:border-terracotta-400 transition-all duration-200 font-body;
+  }
+  .input-label {
+    @apply block text-sm font-semibold text-charcoal mb-1.5 font-body;
+  }
+  .input-error {
+    @apply text-red-500 text-xs mt-1 font-body;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-terracotta { @apply badge bg-terracotta-100 text-terracotta-700; }
+  .badge-forest { @apply badge bg-forest-100 text-forest-700; }
+  .badge-sand { @apply badge bg-sand-100 text-sand-700; }
+  .badge-blue { @apply badge bg-blue-100 text-blue-700; }
+  .badge-purple { @apply badge bg-purple-100 text-purple-700; }
+
+  .section-title {
+    @apply font-display text-2xl md:text-3xl font-bold text-charcoal;
+  }
+  .page-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal;
+  }
+
+  .skeleton {
+    @apply bg-gradient-to-r from-sand-100 via-sand-50 to-sand-100 animate-pulse rounded-xl;
+    background-size: 200% 100%;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl font-body font-medium
+           transition-all duration-200 text-charcoal/70 hover:text-terracotta-600
+           hover:bg-terracotta-50;
+  }
+  .sidebar-link.active {
+    @apply bg-terracotta-50 text-terracotta-600 font-semibold;
+  }
+
+  .nav-bottom-link {
+    @apply flex flex-col items-center gap-0.5 py-2 px-3 rounded-xl text-xs font-semibold
+           transition-all duration-200 text-charcoal/60;
+  }
+  .nav-bottom-link.active {
+    @apply text-terracotta-500;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm;
+  }
+  .modal-box {
+    @apply bg-white rounded-3xl shadow-2xl max-w-lg w-full mx-4 p-6 animate-slide-up;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, #1b3121 0%, #3b5e42 40%, #c94614 100%);
+  }
+  .earth-gradient {
+    background: linear-gradient(120deg, #faf7f2 0%, #f5efe6 50%, #fbe4d5 100%);
+  }
+  .cover-overlay {
+    background: linear-gradient(to top, rgba(28,28,30,0.8) 0%, rgba(28,28,30,0.2) 60%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}

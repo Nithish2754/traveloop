@@ -1,0 +1,77 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        terracotta: {
+          50:  '#fdf3ee',
+          100: '#fbe4d5',
+          200: '#f6c9aa',
+          300: '#f0a574',
+          400: '#e8773c',
+          500: '#e25d1e',
+          600: '#c94614',
+          700: '#a73313',
+          800: '#872b16',
+          900: '#6e2516',
+        },
+        sand: {
+          50:  '#fdf8f0',
+          100: '#faf0db',
+          200: '#f4ddb3',
+          300: '#ecc57f',
+          400: '#e3a64a',
+          500: '#d88d2a',
+          600: '#be721f',
+          700: '#9d581c',
+          800: '#80471e',
+          900: '#6a3b1c',
+        },
+        forest: {
+          50:  '#f0f5f1',
+          100: '#ddeade',
+          200: '#bed5c1',
+          300: '#92b797',
+          400: '#629568',
+          500: '#437849',
+          600: '#325f38',
+          700: '#284b2e',
+          800: '#213c26',
+          900: '#1b3121',
+        },
+        cream: '#faf7f2',
+        parchment: '#f5efe6',
+        charcoal: '#1c1c1e',
+        mist: '#f8f9fa',
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        body: ['"DM Sans"', 'Inter', 'sans-serif'],
+      },
+      borderRadius: {
+        'xl2': '1.25rem',
+        '2xl': '1.5rem',
+        '3xl': '2rem',
+      },
+      boxShadow: {
+        'card': '0 2px 20px rgba(0,0,0,0.08)',
+        'card-hover': '0 8px 40px rgba(0,0,0,0.15)',
+        'glow': '0 0 30px rgba(226,93,30,0.25)',
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.4s ease-out',
+        'slide-up': 'slideUp 0.4s ease-out',
+        'slide-in': 'slideIn 0.3s ease-out',
+        'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        fadeIn: { from: { opacity: 0 }, to: { opacity: 1 } },
+        slideUp: { from: { opacity: 0, transform: 'translateY(20px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+        slideIn: { from: { opacity: 0, transform: 'translateX(-20px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+        pulseSoft: { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
+      },
+    },
+  },
+  plugins: [],
+};
